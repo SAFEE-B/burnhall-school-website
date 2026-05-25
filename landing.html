@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Army Burn Hall College - Premier Boarding Institution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 68, 107, 0.7), rgba(0, 68, 107, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-card {
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .campus-life-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .campus-life-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .boarding-benefit {
+            transition: all 0.3s ease;
+        }
+        
+        .boarding-benefit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .announcement-item {
+            border-left: 4px solid #1e40af;
+        }
+        
+        /* Slideshow styles */
+        .slideshow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .slideshow-content {
+            width: 80%;
+            max-width: 1000px;
+            position: relative;
+        }
+        
+        .slideshow-slide {
+            display: none;
+            text-align: center;
+        }
+        
+        .slideshow-slide.active {
+            display: block;
+        }
+        
+        .slideshow-slide img {
+            max-height: 70vh;
+            max-width: 100%;
+        }
+        
+        .slideshow-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .slideshow-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+        
+        .slideshow-nav button {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .slideshow-nav button:hover {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .close-slideshow {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .slideshow-dots {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .dot.active {
+            background-color: #1e40af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="landing.html">
+                            <img class="h-12" src="https://via.placeholder.com/150x50?text=Army+Burn+Hall+College" alt="College Logo">
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="landing.html" class="text-blue-800 border-b-2 border-blue-800 px-3 py-2 rounded-md text-sm font-medium" aria-current="page">Home</a>
+                        <a href="about.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">About Us</a>
+                        <a href="campus-life.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Campus Life</a>
+                        <a href="admission.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Admission</a>
+                        <a href="academics.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Academics</a>
+                        <a href="boarding-life.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Boarding Life</a>
+                        <a href="gallery.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Gallery</a>
+                        <a href="publications.html" class="text-gray-800 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Publications</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-800 hover:text-blue-800 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white">
+                <a href="landing.html" class="text-blue-800 bg-blue-50 block px-3 py-2 rounded-md text-base font-medium" aria-current="page">Home</a>
+                <a href="about.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">About Us</a>
+                <a href="campus-life.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">Campus Life</a>
+                <a href="admission.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">Admission</a>
+                <a href="academics.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">Academics</a>
+                <a href="boarding-life.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">Boarding Life</a>
+                <a href="gallery.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">Gallery</a>
+                <a href="publications.html" class="text-gray-800 hover:text-blue-800 block px-3 py-2 rounded-md text-base font-medium">Publications</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Army Burn Hall College</h1>
+            <p class="text-xl md:text-2xl mb-8">Excellence in Education, Discipline in Character</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#admission" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Apply Now</a>
+                <a href="#about" class="bg-transparent hover:bg-white hover:text-blue-800 text-white font-bold py-3 px-6 border-2 border-white rounded-lg transition duration-300">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foreword Section -->
+    <section class="py-16 bg-white" id="about">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Messages from Leadership</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Principal's Message -->
+                <div class="bg-blue-50 p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img class="h-20 w-20 rounded-full object-cover" src="https://via.placeholder.com/150?text=Principal" alt="Principal">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Col. (Retd.) John Smith</h3>
+                            <p class="text-blue-600">Principal</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"At Army Burn Hall College, we are committed to providing an environment that fosters academic excellence, character development, and leadership skills. Our holistic approach to education prepares students to face the challenges of the modern world with confidence and integrity."</p>
+                    <p class="text-gray-700">"With state-of-the-art facilities and a dedicated faculty, we strive to bring out the best in every student, helping them realize their full potential."</p>
+                </div>
+                
+                <!-- Director's Message -->
+                <div class="bg-blue-50 p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img class="h-20 w-20 rounded-full object-cover" src="https://via.placeholder.com/150?text=Director" alt="Director">
+                        <div class="ml-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Brig. (Retd.) Sarah Johnson</h3>
+                            <p class="text-blue-600">Director</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Army Burn Hall College stands as a beacon of quality education, combining traditional values with modern teaching methodologies. Our boarding program is designed to develop self-reliance, teamwork, and a sense of responsibility among students."</p>
+                    <p class="text-gray-700">"We take pride in our alumni who have excelled in various fields, serving as ambassadors of the values instilled during their time at our institution."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="py-16 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Latest News</h2>
+            <p class="text-center text-gray-600 mb-12">Stay updated with what's happening at Army Burn Hall College</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- News Item 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md news-card">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="News Image">
+                    <div class="p-6">
+                        <div class="text-xs text-blue-600 font-semibold mb-2">June 15, 2023</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Annual Sports Day 2023</h3>
+                        <p class="text-gray-600 mb-4">Our students showcased exceptional talent and sportsmanship during the Annual Sports Day event held last week.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- News Item 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md news-card">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="News Image">
+                    <div class="p-6">
+                        <div class="text-xs text-blue-600 font-semibold mb-2">June 10, 2023</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Science Fair Winners</h3>
+                        <p class="text-gray-600 mb-4">Our students won 3 gold medals at the National Science Fair competition held in the capital last month.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Read More →</a>
+                    </div>
+                </div>
+                
+                <!-- News Item 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md news-card">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="News Image">
+                    <div class="p-6">
+                        <div class="text-xs text-blue-600 font-semibold mb-2">June 5, 2023</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">New Computer Lab Inaugurated</h3>
+                        <p class="text-gray-600 mb-4">The college has established a state-of-the-art computer lab with 50 high-end workstations for students.</p>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300">View All News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Announcements</h2>
+            <p class="text-center text-gray-600 mb-12">Important updates and notices for students and parents</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Announcement 1 -->
+                <div class="bg-blue-50 p-6 rounded-lg announcement-item">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-bell text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Summer Vacation Schedule</h3>
+                            <p class="text-gray-600 mb-2">The college will remain closed for summer vacations from June 20 to August 15, 2023.</p>
+                            <p class="text-sm text-gray-500">Posted: June 12, 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Announcement 2 -->
+                <div class="bg-blue-50 p-6 rounded-lg announcement-item">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-bell text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Admission Test Results</h3>
+                            <p class="text-gray-600 mb-2">Results for the 2023-24 admission tests will be announced on June 18, 2023 at 3:00 PM.</p>
+                            <p class="text-sm text-gray-500">Posted: June 10, 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Announcement 3 -->
+                <div class="bg-blue-50 p-6 rounded-lg announcement-item">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-bell text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Parent-Teacher Meeting</h3>
+                            <p class="text-gray-600 mb-2">The quarterly parent-te teacher meeting is scheduled for June 25, 2023 from 9:00 AM to 1:00 PM.</p>
+                            <p class="text-sm text-gray-500">Posted: June 8, 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Announcement 4 -->
+                <div class="bg-blue-50 p-6 rounded-lg announcement-item">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-bell text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Book Fair</h3>
+                            <p class="text-gray-600 mb-2">The annual book fair will be held on campus from June 15-17, 2023. All students are encouraged to participate.</p>
+                            <p class="text-sm text-gray-500">Posted: June 5, 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300">View All Announcements</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">By The Numbers</h2>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Stat 1 -->
+                <div class="bg-white text-blue-800 p-8 rounded-lg text-center stat-card">
+                    <div class="text-4xl font-bold mb-2">75+</div>
+                    <div class="text-lg font-medium">Years of Excellence</div>
+                    <div class="mt-4">
+                        <i class="fas fa-history text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="bg-white text-blue-800 p-8 rounded-lg text-center stat-card">
+                    <div class="text-4xl font-bold mb-2">1,200+</div>
+                    <div class="text-lg font-medium">Current Students</div>
+                    <div class="mt-4">
+                        <i class="fas fa-users text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="bg-white text-blue-800 p-8 rounded-lg text-center stat-card">
+                    <div class="text-4xl font-bold mb-2">95%</div>
+                    <div class="text-lg font-medium">University Placement</div>
+                    <div class="mt-4">
+                        <i class="fas fa-graduation-cap text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="bg-white text-blue-800 p-8 rounded-lg text-center stat-card">
+                    <div class="text-4xl font-bold mb-2">50+</div>
+                    <div class="text-lg font-medium">Extracurricular Activities</div>
+                    <div class="mt-4">
+                        <i class="fas fa-futbol text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Life Section -->
+    <section class="py-16 bg-blue-50" id="campus-life">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Campus Life at a Glance</h2>
+            <p class="text-center text-gray-600 mb-12">Experience the vibrant and enriching environment at Army Burn Hall College</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Academics -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md campus-life-item" onclick="openSlideshow('academics')">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Academic Excellence">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Academic Excellence</h3>
+                        <p class="text-gray-600">Click to view our state-of-the-art academic facilities and learning environment</p>
+                    </div>
+                </div>
+                
+                <!-- Sports -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md campus-life-item" onclick="openSlideshow('sports')">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Sports & Athletics">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Sports & Athletics</h3>
+                        <p class="text-gray-600">Click to view our sports facilities and student athletes in action</p>
+                    </div>
+                </div>
+                
+                <!-- Facilities -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md campus-life-item" onclick="openSlideshow('facilities')">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Campus Facilities">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Campus Facilities</h3>
+                        <p class="text-gray-600">Click to view our modern campus infrastructure and amenities</p>
+                    </div>
+                </div>
+                
+                <!-- Discipline -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md campus-life-item" onclick="openSlideshow('discipline')">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1588072432904-843af37f03fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Discipline">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Discipline</h3>
+                        <p class="text-gray-600">Click to view our structured routine and disciplined environment</p>
+                    </div>
+                </div>
+                
+                <!-- Extracurriculars -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md campus-life-item" onclick="openSlideshow('extracurriculars')">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Arts & Culture">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Extracurriculars</h3>
+                        <p class="text-gray-600">Click to view our diverse extracurricular activities and clubs</p>
+                    </div>
+                </div>
+                
+                <!-- Boarding Life -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md campus-life-item" onclick="openSlideshow('boarding')">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Boarding Life">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Boarding Life</h3>
+                        <p class="text-gray-600">Click to view our comfortable boarding facilities and community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boarding Life Section -->
+    <section class="py-16 bg-white" id="boarding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">The Boarding Experience</h2>
+            <p class="text-center text-gray-600 mb-12">Developing character, independence, and lifelong friendships</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-blue-50 p-8 rounded-lg text-center boarding-benefit">
+                    <div class="bg-blue-100 p-4 rounded-full inline-block mb-4">
+                        <i class="fas fa-home text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Home Away From Home</h3>
+                    <p class="text-gray-600">Our boarding houses provide a comfortable, secure, and nurturing environment where students can focus on their growth.</p>
+                </div>
+                
+                <!-- Benefit 2 -->
+                <div class="bg-blue-50 p-8 rounded-lg text-center boarding-benefit">
+                    <div class="bg-blue-100 p-4 rounded-full inline-block mb-4">
+                        <i class="fas fa-users text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Community Living</h3>
+                    <p class="text-gray-600">Students learn valuable life skills through shared responsibilities, teamwork, and mutual respect in a diverse community.</p>
+                </div>
+                
+                <!-- Benefit 3 -->
+                <div class="bg-blue-50 p-8 rounded-lg text-center boarding-benefit">
+                    <div class="bg-blue-100 p-4 rounded-full inline-block mb-4">
+                        <i class="fas fa-chalkboard-teacher text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">24/7 Learning</h3>
+                    <p class="text-gray-600">With faculty living on campus, academic support extends beyond classroom hours, including supervised study sessions.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-blue-50 p-8 rounded-lg">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">A Day in the Life of a Boarder</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-sun text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">6:30 AM - Morning PT and breakfast</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-book text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">8:00 AM - Academic classes begin</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-utensils text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">1:00 PM - Lunch and rest period</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-futbol text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">3:30 PM - Sports and extracurricular activities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-book-open text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">7:00 PM - Supervised study hours</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-bed text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">10:00 PM - Lights out</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img class="w-full rounded-lg shadow-md" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Boarding Life">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Feedback Section -->
+    <section class="py-16 bg-blue-50" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Contact Us</h2>
+            <p class="text-center text-gray-600 mb-12">We'd love to hear from you. Reach out with any questions or feedback.</p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                    <form>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="name">Name</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" id="name" type="text" placeholder="Your name">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="email">Email</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" id="email" type="email" placeholder="Your email">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="subject">Subject</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" id="subject">
+                                <option>General Inquiry</option>
+                                <option>Admission Query</option>
+                                <option>Feedback</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="message">Message</label>
+                            <textarea class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" id="message" rows="4" placeholder="Your message"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-md transition duration-300">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <div class="bg-white p-8 rounded-lg shadow-md mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Address</h4>
+                                    <p class="text-gray-600">Army Burn Hall College<br>College Road, Cantonment<br>City, Country</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Phone</h4>
+                                    <p class="text-gray-600">+92 51 1234567 (Office)<br>+92 51 7654321 (Admission Office)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Email</h4>
+                                    <p class="text-gray-600">info@armyburnhall.edu.pk<br>admissions@armyburnhall.edu.pk</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Office Hours</h4>
+                                    <p class="text-gray-600">Monday to Friday: 8:00 AM - 3:00 PM<br>Saturday: 8:00 AM - 12:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Connect With Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-full text-blue-600 transition duration-300">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-full text-blue-600 transition duration-300">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-full text-blue-600 transition duration-300">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-full text-blue-600 transition duration-300">
+                                <i class="fab fa-youtube text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-full text-blue-600 transition duration-300">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Army Burn Hall College</h4>
+                    <p class="text-gray-400">Abbottabad, Pakistan</p>
+                    <p class="text-gray-400 mt-2">Phone: +92 123 4567890</p>
+                    <p class="text-gray-400">Email: info@burnhall.edu.pk</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="landing.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="admission.html" class="text-gray-400 hover:text-white">Admission</a></li>
+                        <li><a href="academics.html" class="text-gray-400 hover:text-white">Academics</a></li>
+                        <li><a href="gallery.html" class="text-gray-400 hover:text-white">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Student Portal</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Faculty Portal</a></li>
+                        <li><a href="publications.html" class="text-gray-400 hover:text-white">Publications</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-500 text-sm">
+                &copy; 2024 Army Burn Hall College. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slideshow Container -->
+    <div class="slideshow-container" id="slideshow">
+        <span class="close-slideshow" onclick="closeSlideshow()">&times;</span>
+        <div class="slideshow-content">
+            <div class="slideshow-nav">
+                <button onclick="plusSlides(-1)">&#10094;</button>
+                <button onclick="plusSlides(1)">&#10095;</button>
+            </div>
+            
+            <div class="slideshow-slide">
+                <img src="" alt="Campus Life Image">
+                <div class="slideshow-caption"></div>
+            </div>
+            
+            <div class="slideshow-dots" id="slideshow-dots"></div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('block');
+            } else {
+                menu.classList.remove('block');
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.remove('block');
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Slideshow functionality
+        let slideIndex = 1;
+        let currentCategory = '';
+        
+        const slideshowData = {
+            'academics': {
+                title: 'Academic Excellence',
+                images: [
+                    {src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80', caption: 'Modern classrooms equipped with smart boards'},
+                    {src: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'State-of-the-art computer lab'},
+                    {src: 'https://images.unsplash.com/photo-1524179091875-bf99a9a6af57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Well-equipped science laboratories'},
+                    {src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Students engaged in classroom discussion'}
+                ]
+            },
+            'sports': {
+                title: 'Sports & Athletics',
+                images: [
+                    {src: 'https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80', caption: 'Annual sports day competition'},
+                    {src: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Cricket team practice session'},
+                    {src: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Basketball court facilities'},
+                    {src: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80', caption: 'Swimming pool for student athletes'}
+                ]
+            },
+            'facilities': {
+                title: 'Campus Facilities',
+                images: [
+                    {src: 'https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80', caption: 'Main academic building'},
+                    {src: 'https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80', caption: 'Library with extensive collection'},
+                    {src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Auditorium for events and assemblies'},
+                    {src: 'https://images.unsplash.com/photo-1588072432904-843af37f03fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80', caption: 'Dining hall serving nutritious meals'}
+                ]
+            },
+            'discipline': {
+                title: 'Discipline',
+                images: [
+                    {src: 'https://images.unsplash.com/photo-1588072432904-843af37f03fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80', caption: 'Morning assembly with students'},
+                    {src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Students in uniform during class'},
+                    {src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80', caption: 'Cadets during drill practice'},
+                    {src: 'https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80', caption: 'Award ceremony for disciplined students'}
+                ]
+            },
+            'extracurriculars': {
+                title: 'Extracurricular Activities',
+                images: [
+                    {src: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Music club performance'},
+                    {src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Debate competition in progress'},
+                    {src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80', caption: 'Art exhibition by students'},
+                    {src: 'https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80', caption: 'Science club experiment demonstration'}
+                ]
+            },
+            'boarding': {
+                title: 'Boarding Life',
+                images: [
+                    {src: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Comfortable dormitory rooms'},
+                    {src: 'https://images.unsplash.com/photo-1588072432904-843af37f03fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80', caption: 'Common room for relaxation'},
+                    {src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', caption: 'Evening study hall session'},
+                    {src: 'https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80', caption: 'Weekend activities for boarders'}
+                ]
+            }
+        };
+
+        function openSlideshow(category) {
+            currentCategory = category;
+            slideIndex = 1;
+            showSlides(slideIndex);
+            document.getElementById('slideshow').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSlideshow() {
+            document.getElementById('slideshow').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            const slideshow = document.getElementById('slideshow');
+            const slides = slideshow.querySelectorAll('.slideshow-slide');
+            const dotsContainer = document.getElementById('slideshow-dots');
+            
+            const categoryData = slideshowData[currentCategory];
+            const images = categoryData.images;
+            
+            if (n > images.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = images.length}
+            
+            // Update the slide content
+            const slide = slideshow.querySelector('.slideshow-slide');
+            slide.querySelector('img').src = images[slideIndex-1].src;
+            slide.querySelector('.slideshow-caption').textContent = images[slideIndex-1].caption;
+            
+            // Update dots
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < images.length; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                if (i === slideIndex-1) {
+                    dot.classList.add('active');
+                }
+                dot.onclick = function() { currentSlide(i+1); };
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        // Close slideshow when clicking outside content
+        document.getElementById('slideshow').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSlideshow();
+            }
+        });
+    </script>
+</body>
+</html>
